@@ -55,7 +55,13 @@ jobs:
             $hash = (Get-FileHash -LiteralPath $asset.FullName -Algorithm SHA256).Hash.ToLower()
             "$hash  $($asset.Name)"
           }
-          $lines | Set-Content -LiteralPath dist/SHA256SUMS -Encoding utf8
+          # LF line endings keep the file usable with sha256sum on any platform.
+          $content = ($lines -join "`n") + "`n"
+          [IO.File]::WriteAllText(
+            (Join-Path (Get-Location) 'dist/SHA256SUMS'),
+            $content,
+            [Text.UTF8Encoding]::new($false)
+          )
           Get-Content -LiteralPath dist/SHA256SUMS
 
       - name: Create GitHub Release
