@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "scenes": [{ "id": "study", "name": "学习", "accent": "#5F7391" }],
+  "tasks": [
+    {
+      "id": "homework",
+      "title": "作业准备",
+      "description": "笔记程序 + 资料文件夹 + Claude Code + 课程网站",
+      "sceneId": "study",
+      "group": "课程",
+      "shortcut": "1",
+      "actions": [
+        { "type": "program", "path": "C:\\Program Files\\Obsidian\\Obsidian.exe" },
+        { "type": "folder", "path": "C:\\Example\\Notes" },
+        {
+          "type": "choice",
+          "prompt": "选择要打开的学习资料",
+          "options": [
+            {
+              "id": "materials",
+              "label": "学习资料",
+              "description": "C:\\Example\\Materials",
+              "type": "folder",
+              "path": "C:\\Example\\Materials"
+            },
+            {
+              "id": "skip",
+              "label": "跳过",
+              "description": "不打开资料，继续后续动作",
+              "type": "skip"
+            }
+          ]
+        },
+        { "type": "claude", "projectDir": "C:\\Example\\Notes", "openFolder": true },
+        { "type": "url", "url": "https://example.com/course" }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "实验准备",
+      "description": "选择实验目录，启动 Claude Code 并打开资源管理器",
+      "sceneId": "study",
+      "group": "课程",
+      "shortcut": "2",
+      "actions": [
+        {
+          "type": "choice",
+          "prompt": "选择实验目录",
+          "options": [
+            {
+              "id": "physics",
+              "label": "物理实验",
+              "description": "C:\\Example\\Physics",
+              "type": "claude",
+              "projectDir": "C:\\Example\\Physics",
+              "openFolder": true
+            },
+            {
+              "id": "programming",
+              "label": "程序设计实验",
+              "description": "C:\\Example\\Programming",
+              "type": "claude",
+              "projectDir": "C:\\Example\\Programming",
+              "openFolder": true
+            }
+          ]
+        },
+        { "type": "url", "url": "https://example.com/course" }
+      ]
+    }
+  ]
+}

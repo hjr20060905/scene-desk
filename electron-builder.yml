@@ -1,0 +1,39 @@
+appId: com.scenedesk.app
+productName: Scene Desk
+artifactName: ${name}-${version}-portable.${ext}
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md}'
+  - '!{README.md,README.zh-CN.md,CONTRIBUTING.md,LICENSE}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!.prep/**'
+  - '!.github/**'
+  - '!.verify/**'
+  - '!.test-data/**'
+  - '!test-results/**'
+  - '!playwright-report/**'
+  - '!assets/**'
+  - '!examples/**'
+  - '!tests/**'
+  - '!scripts/**'
+  - '!playwright.config.ts'
+  - '!package-lock.json'
+  - '!PREP.md'
+asarUnpack:
+  - resources/**
+win:
+  executableName: scene-desk
+  target:
+    - nsis
+    - zip
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+npmRebuild: false

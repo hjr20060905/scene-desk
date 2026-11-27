@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "scenes": [
+    { "id": "study", "name": "学习", "accent": "#5F7391" },
+    { "id": "dev", "name": "开发", "accent": "#146B5A" }
+  ],
+  "tasks": [
+    {
+      "id": "open-notes",
+      "title": "打开笔记",
+      "description": "记事本 + 笔记文件夹 + 示例网站",
+      "sceneId": "study",
+      "group": "示例",
+      "shortcut": "1",
+      "actions": [
+        { "type": "program", "path": "C:\\Windows\\System32\\notepad.exe" },
+        { "type": "folder", "path": "C:\\Example\\Notes" },
+        { "type": "url", "url": "https://example.com/" }
+      ]
+    },
+    {
+      "id": "open-project",
+      "title": "打开项目",
+      "description": "项目文件夹 + GitHub",
+      "sceneId": "dev",
+      "group": "示例",
+      "shortcut": "2",
+      "actions": [
+        { "type": "folder", "path": "C:\\Example\\Project" },
+        { "type": "url", "url": "https://github.com/" }
+      ]
+    }
+  ]
+}

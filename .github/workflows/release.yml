@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Verify tag matches package version
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match package.json version $version"
+          }
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build installer and portable ZIP
+        run: npm run build:win
+
+      - name: Generate SHA256SUMS
+        shell: pwsh
+        run: |
+          $assets = Get-ChildItem -LiteralPath dist -File |
+            Where-Object { $_.Extension -in '.exe', '.zip' } |
+            Sort-Object Name
+          if ($assets.Count -lt 2) { throw 'Expected an installer and a ZIP in dist/' }
+          $lines = foreach ($asset in $assets) {
+            $hash = (Get-FileHash -LiteralPath $asset.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($asset.Name)"
+          }
+          $lines | Set-Content -LiteralPath dist/SHA256SUMS -Encoding utf8
+          Get-Content -LiteralPath dist/SHA256SUMS
+
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $assets = @(Get-ChildItem -LiteralPath dist -File |
+            Where-Object { $_.Extension -in '.exe', '.zip' } |
+            Select-Object -ExpandProperty FullName)
+          $assets += (Resolve-Path -LiteralPath dist/SHA256SUMS).Path
+          $notes = ".github/release-notes/$tag.md"
+          if (Test-Path -LiteralPath $notes) {
+            gh release create $tag $assets --title "Scene Desk $tag" --notes-file $notes
+          } else {
+            gh release create $tag $assets --title "Scene Desk $tag" --generate-notes
+          }

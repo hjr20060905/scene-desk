@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "scenes": [{ "id": "dev", "name": "开发", "accent": "#146B5A" }],
+  "tasks": [
+    {
+      "id": "start-coding",
+      "title": "开始开发",
+      "description": "VS Code + 项目文件夹 + GitHub",
+      "sceneId": "dev",
+      "group": "项目",
+      "shortcut": "1",
+      "actions": [
+        { "type": "program", "path": "C:\\Program Files\\Microsoft VS Code\\Code.exe" },
+        { "type": "folder", "path": "C:\\Example\\Project" },
+        { "type": "url", "url": "https://github.com/" }
+      ]
+    },
+    {
+      "id": "start-claude",
+      "title": "启动 Claude Code",
+      "description": "在项目目录启动 Claude Code，并打开同一个文件夹",
+      "sceneId": "dev",
+      "group": "项目",
+      "shortcut": "2",
+      "actions": [
+        { "type": "claude", "projectDir": "C:\\Example\\Project", "openFolder": true }
+      ]
+    },
+    {
+      "id": "pick-ide",
+      "title": "选择 IDE",
+      "description": "应用内选择后启动对应 IDE",
+      "sceneId": "dev",
+      "group": "工具",
+      "actions": [
+        {
+          "type": "choice",
+          "prompt": "要打开哪一个？",
+          "options": [
+            {
+              "id": "vscode",
+              "label": "VS Code",
+              "type": "program",
+              "path": "C:\\Program Files\\Microsoft VS Code\\Code.exe"
+            },
+            {
+              "id": "pycharm",
+              "label": "PyCharm",
+              "type": "program",
+              "path": "C:\\Program Files\\JetBrains\\PyCharm\\bin\\pycharm64.exe"
+            },
+            {
+              "id": "skip",
+              "label": "跳过",
+              "type": "skip"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

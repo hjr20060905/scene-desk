@@ -1,0 +1,57 @@
+name: 报告问题
+description: 报告崩溃、动作执行失败、配置编辑器问题等
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先删除配置和截图中的个人路径、用户名与密钥。
+  - type: input
+    id: version
+    attributes:
+      label: Scene Desk 版本
+      placeholder: 0.2.0（安装包 / 开发构建）
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows 版本
+      placeholder: Windows 11 26200
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开…
+        2. 点击…
+        3. 出现…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 有报错时请贴出卡片或右下角提示文字
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: 相关配置（可选）
+      description: 删除个人路径后的 tasks.json 相关片段
+      render: json
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他信息（可选）
+      description: 截图、是否安装版、是否管理员启动等
