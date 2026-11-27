@@ -4,7 +4,7 @@
 
 **Turn repeated multi-step setup into a single reusable task card.**
 
-Scene Desk is a Windows-only desktop launcher built around **action chains**. A card is not a shortcut to one program — it is an ordered sequence: open a program, open a folder, open a course website, start Claude Code in a project. Click once, and the whole setup runs. When part of the chain fails, the rest still runs and you get a per-step summary.
+Scene Desk is a Windows-only desktop launcher built around **action chains**. A card is not a shortcut to one program — it is an ordered sequence: open a program, open a folder, open a website, start Claude Code in a project. Click once, and the whole setup runs. When part of the chain fails, the rest still runs and you get a per-step summary.
 
 ![Scene Desk dashboard](assets/screenshots/dashboard.png)
 
@@ -17,10 +17,6 @@ Windows 10/11 only. Get the latest build from [GitHub Releases](https://github.c
 - `SHA256SUMS` — SHA-256 checksums for both downloads.
 
 Builds are not code-signed yet, so SmartScreen may warn on first launch. See the FAQ.
-
-## Not another search launcher
-
-Scene Desk is deliberately not Raycast, Flow Launcher or ueli. There is no search box and no plugin ecosystem. The product unit is a visual **scene → task card → action chain** structure. If you have fixed "modes" of work — study, lab, development, gaming — the cards are the point.
 
 ## What it does
 
@@ -44,37 +40,6 @@ Scene Desk is deliberately not Raycast, Flow Launcher or ueli. There is no searc
 **0.2.0 is the first public release**, built on the working 0.1.4 personal build. The in-app editor, whole-config import/export, installer, portable ZIP, E2E tests and release automation are all in place. The next step is collecting feedback from real users.
 
 Windows 10/11 only. There is no macOS or Linux support and none is planned for v1.
-
-## Development
-
-Requirements: Windows 10/11, Node.js 22.12+ (24 recommended), npm.
-
-```bash
-npm install
-npm run dev        # development window
-npm test           # schema and config-transfer unit tests
-npm run test:e2e   # builds the app, then runs Playwright Electron E2E tests
-npm run typecheck
-npm run lint
-npm run build
-npm run screenshots  # rebuild README images from the built app
-```
-
-To develop without touching your real `%APPDATA%\Scene Desk` config:
-
-```bash
-npm run dev:isolated   # uses .test-data/userdata instead
-```
-
-The isolated profile is created automatically and is gitignored. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the isolated profile and test commands.
-
-Build installers with:
-
-```bash
-npm run build:win
-```
-
-Artifacts in `dist/`: an NSIS installer and a portable ZIP.
 
 ## Using the editor
 
@@ -113,7 +78,7 @@ Import only parses JSON and never runs an action. Single-card recipe sharing is 
 
 ## Configuration
 
-The config lives at:
+The configuration file `tasks.json` stores all scenes, task cards and action chains. It lives at:
 
 ```text
 %APPDATA%\Scene Desk\tasks.json
@@ -129,7 +94,7 @@ Old `version: 1` files are migrated to `version: 2` in memory on read; the first
     {
       "id": "homework",
       "title": "作业准备",
-      "description": "笔记 + 资料 + Claude Code + 课程网站",
+      "description": "笔记 + 资料 + Claude Code + 网站",
       "sceneId": "study",
       "group": "课程",
       "shortcut": "1",
@@ -177,7 +142,7 @@ Example configs live in [`examples/`](examples/).
 - `choice` returns only a declared option id; the main process resolves it against the validated config.
 - No scripts, shell commands, plugins, remote actions, telemetry or network calls.
 
-Scene Desk only launches what you configure. Config files can be copied between machines; always review every program and folder path in the import preview before applying someone else's config. Import only parses JSON and never runs an action.
+Scene Desk only launches what you configure. The configuration file `tasks.json` can be copied between machines; always review every program and folder path in the import preview before applying someone else's config. Import only parses JSON and never runs an action.
 
 ## FAQ
 
@@ -194,18 +159,6 @@ Scene Desk only launches what you configure. Config files can be copied between 
 **Is someone else's config safe to import?** Import itself only parses JSON and runs nothing. The preview lists every program and folder path, so review it before applying. Running a card afterwards will launch exactly those paths — treat configs from strangers like any other executable configuration.
 
 **The UI is Chinese.** The interface is Chinese-first for v1. An English UI is a possible follow-up; the primary README is the Chinese [`README.md`](README.md), and this file is its English translation.
-
-## Roadmap
-
-- **M2 (done)** — whole-config import/export with validation, preview and automatic pre-import backup; restore example config.
-- **M3 (done)** — installer and portable ZIP, README screenshots and empty-state onboarding, Playwright E2E, CI and tag-driven release workflow, public 0.2.0 release.
-- **Next** — collect feedback from 5–10 Windows users (first run, long action chains, backup/restore, SmartScreen/antivirus) and decide the 0.3.0 scope.
-
-Explicit non-goals: script/shell actions, plugins or an action SDK, single-card recipe sharing, macOS/Linux, cloud sync/accounts, an online card marketplace, telemetry, and a search-first launcher UI.
-
-## Contributing
-
-See [`CONTRIBUTING.md`](CONTRIBUTING.md). Config examples, improvement ideas and bug reports are welcome. Please do not attach executables or scripts.
 
 ## License
 

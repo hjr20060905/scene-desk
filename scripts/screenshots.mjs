@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
  */
 
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)))
-const imagesDir = join(repoRoot, 'docs', 'images')
+const imagesDir = join(repoRoot, 'assets', 'screenshots')
 const demoRoot = 'C:\\Users\\Public\\SceneDeskDemo'
 const marker = join(demoRoot, '.scene-desk-screenshots-demo')
 const userData = join(demoRoot, 'userdata')

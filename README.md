@@ -4,7 +4,7 @@
 
 **把重复的多步准备动作，保存成一张可复用的任务卡。**
 
-Scene Desk 是一个 Windows 桌面启动器，核心是**动作链**：一张卡不是某个程序的快捷方式，而是一串按顺序执行的步骤——启动程序、打开文件夹、打开课程网站、在项目目录启动 Claude Code。点一次，整套准备动作依次完成；某一步失败不会中断后续步骤，最后给出逐项结果。
+Scene Desk 是一个 Windows 桌面启动器，核心是**动作链**：一张卡不是某个程序的快捷方式，而是一串按顺序执行的步骤——启动程序、打开文件夹、打开网站、在项目目录启动 Claude Code。点一次，整套准备动作依次完成；某一步失败不会中断后续步骤，最后给出逐项结果。
 
 ![Scene Desk 看板](assets/screenshots/dashboard.png)
 
@@ -17,10 +17,6 @@ Scene Desk 是一个 Windows 桌面启动器，核心是**动作链**：一张�
 - `SHA256SUMS`：两个下载文件的 SHA-256 校验和。
 
 当前构建未签名，首次运行可能触发 SmartScreen，见常见问题。
-
-## 不是搜索启动器
-
-Scene Desk 不对标 Raycast、Flow Launcher 或 ueli：没有搜索框，也没有插件生态。产品单元是可视化的**情景 → 任务卡 → 动作链**。如果你有固定的“模式切换”（学习、实验、开发、娱乐），卡片本身就是产品。
 
 ## 能做什么
 
@@ -44,37 +40,6 @@ Scene Desk 不对标 Raycast、Flow Launcher 或 ueli：没有搜索框，也没
 **0.2.0 是首个公开版本**，基于可用的 0.1.4 个人版。应用内编辑器、整份配置导入 / 导出、安装包、便携 ZIP、E2E 测试和发布自动化均已完成。下一步是收集真实用户反馈。
 
 仅支持 Windows 10/11。v1 不计划支持 macOS / Linux。
-
-## 开发
-
-要求：Windows 10/11、Node.js 22.12+（推荐 24）、npm。
-
-```bash
-npm install
-npm run dev          # 开发窗口
-npm test             # 配置校验与整份导入单元测试
-npm run test:e2e     # 先构建，再用 Playwright 驱动 Electron 跑 E2E
-npm run typecheck
-npm run lint
-npm run build
-npm run screenshots  # 用构建版重新生成 README 截图
-```
-
-开发时想避开真实的 `%APPDATA%\Scene Desk` 配置：
-
-```bash
-npm run dev:isolated   # userData 改到 .test-data/userdata
-```
-
-隔离配置目录会自动创建且不提交，测试命令与打包验收见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
-
-构建安装包：
-
-```bash
-npm run build:win
-```
-
-产物在 `dist/`：NSIS 安装包和便携 ZIP。
 
 ## 使用编辑器
 
@@ -113,7 +78,7 @@ npm run build:win
 
 ## 配置
 
-配置文件位置：
+配置文件 `tasks.json` 保存全部情景、任务卡和动作链，位置：
 
 ```text
 %APPDATA%\Scene Desk\tasks.json
@@ -129,7 +94,7 @@ npm run build:win
     {
       "id": "homework",
       "title": "作业准备",
-      "description": "笔记 + 资料 + Claude Code + 课程网站",
+      "description": "笔记 + 资料 + Claude Code + 网站",
       "sceneId": "study",
       "group": "课程",
       "shortcut": "1",
@@ -177,7 +142,7 @@ npm run build:win
 - `choice` 只回传配置中声明的选项 id，由主进程解析。
 - 不做脚本、Shell 命令、插件、远程动作、遥测或网络请求。
 
-Scene Desk 只启动你配置的东西。配置文件可以在电脑之间复制；导入他人配置前，请在预览里审查全部程序与文件夹路径。导入只读取 JSON，不会自动运行任何动作。
+Scene Desk 只启动你配置的东西。配置文件 `tasks.json` 可以在电脑之间复制；导入他人配置前，请在预览里审查全部程序与文件夹路径。导入只读取 JSON，不会自动运行任何动作。
 
 ## 常见问题
 
@@ -194,18 +159,6 @@ Scene Desk 只启动你配置的东西。配置文件可以在电脑之间复制
 **导入别人的配置安全吗？** 导入本身只解析 JSON，不会运行任何内容；预览会列出全部程序和文件夹路径，应用前请逐项检查。导入后点击卡片才会启动这些路径，因此请像对待任何可执行配置一样审查陌生来源。
 
 **界面是中文。** v1 中文优先；英文界面后续再评估，英文入口见 [README.en.md](README.en.md)。
-
-## 路线图
-
-- **M2（已完成）**：整份配置导入 / 导出（校验、预览、导入前自动备份）、恢复示例配置。
-- **M3（已完成）**：安装包与便携 ZIP、README 截图与空状态引导、Playwright E2E、CI 与 tag 触发的发布 workflow、公开 0.2.0 版本。
-- **下一步**：找 5–10 个 Windows 用户试用（首次使用、长动作链、备份 / 恢复、SmartScreen / 杀毒提示），再决定 0.3.0 范围。
-
-明确不做：脚本 / Shell 动作、插件或动作 SDK、单张卡片配方分享、macOS / Linux、云同步 / 账号、在线卡片市场、遥测、搜索优先的启动器形态。
-
-## 参与
-
-见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。欢迎提交配置示例、改进建议与问题报告；请勿附带 exe 或脚本。
 
 ## 许可
 

@@ -5,7 +5,7 @@
     {
       "id": "homework",
       "title": "作业准备",
-      "description": "笔记程序 + 资料文件夹 + Claude Code + 课程网站",
+      "description": "笔记程序 + 资料文件夹 + Claude Code + 网站",
       "sceneId": "study",
       "group": "课程",
       "shortcut": "1",

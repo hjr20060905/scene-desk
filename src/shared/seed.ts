@@ -15,8 +15,8 @@ export const SEED_CONFIG: LauncherConfig = {
   tasks: [
     {
       id: 'example-course-site',
-      title: '示例：打开课程网站',
-      description: '在编辑器里换成你的课程或常用网站',
+      title: '示例：打开网站',
+      description: '在编辑器里换成你的常用网站',
       sceneId: 'study',
       group: '示例',
       shortcut: '1',
