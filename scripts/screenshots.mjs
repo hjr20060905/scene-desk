@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /**
- * Regenerates the screenshots used by README.md / README.zh-CN.md.
+ * Regenerates the screenshots used by README.md / README.en.md.
  *
  * Uses a fixed, neutral demo userData under C:\Users\Public so no personal
  * path appears in the shots. Run `npm run build` first.

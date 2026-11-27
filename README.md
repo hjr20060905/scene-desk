@@ -1,123 +1,125 @@
 # Scene Desk
 
-**Turn repeated multi-step setup into a single reusable task card.**
+[English](README.en.md)
 
-Scene Desk is a Windows-only desktop launcher built around **action chains**. A card is not a shortcut to one program — it is an ordered sequence: open a program, open a folder, open a course website, start Claude Code in a project. Click once, and the whole setup runs. When part of the chain fails, the rest still runs and you get a per-step summary.
+**把重复的多步准备动作，保存成一张可复用的任务卡。**
 
-![Scene Desk dashboard](assets/screenshots/dashboard.png)
+Scene Desk 是一个 Windows 桌面启动器，核心是**动作链**：一张卡不是某个程序的快捷方式，而是一串按顺序执行的步骤——启动程序、打开文件夹、打开课程网站、在项目目录启动 Claude Code。点一次，整套准备动作依次完成；某一步失败不会中断后续步骤，最后给出逐项结果。
 
-## Download
+![Scene Desk 看板](assets/screenshots/dashboard.png)
 
-Windows 10/11 only. Get the latest build from [GitHub Releases](https://github.com/hjr20060905/scene-desk/releases):
+## 下载
 
-- `scene-desk-0.2.0-setup.exe` — NSIS installer, per-user install with Start Menu / desktop shortcuts and an uninstaller;
-- `scene-desk-0.2.0-portable.zip` — portable build; extract it anywhere and run `scene-desk.exe`;
-- `SHA256SUMS` — SHA-256 checksums for both downloads.
+仅支持 Windows 10/11。从 [GitHub Releases](https://github.com/hjr20060905/scene-desk/releases) 下载最新版本：
 
-Builds are not code-signed yet, so SmartScreen may warn on first launch. See the FAQ.
+- `scene-desk-0.2.0-setup.exe`：NSIS 安装包，按用户安装，带开始菜单 / 桌面快捷方式和卸载程序；
+- `scene-desk-0.2.0-portable.zip`：便携版，解压到任意目录后运行 `scene-desk.exe`；
+- `SHA256SUMS`：两个下载文件的 SHA-256 校验和。
 
-## Not another search launcher
+当前构建未签名，首次运行可能触发 SmartScreen，见常见问题。
 
-Scene Desk is deliberately not Raycast, Flow Launcher or ueli. There is no search box and no plugin ecosystem. The product unit is a visual **scene → task card → action chain** structure. If you have fixed "modes" of work — study, lab, development, gaming — the cards are the point.
+## 不是搜索启动器
 
-## What it does
+Scene Desk 不对标 Raycast、Flow Launcher 或 ueli：没有搜索框，也没有插件生态。产品单元是可视化的**情景 → 任务卡 → 动作链**。如果你有固定的“模式切换”（学习、实验、开发、娱乐），卡片本身就是产品。
 
-- **Scenes** in the left rail group cards: study, development, entertainment, and anything you add.
-- **Task cards** run a chain of actions in order.
-- **Actions** are intentionally limited to five types:
-  - `program` — launch an absolute `.exe` path (advanced: `args`, `cwd`)
-  - `url` — open an `http` / `https` URL
-  - `folder` — open an absolute folder in Explorer
-  - `claude` — start Claude Code in a project directory, optionally open the folder
-  - `choice` — ask inside the app, then run the chosen program / folder / Claude Code / skip
-- **Partial success** is reported per step instead of stopping at the first failure.
-- **Everything is editable in the app**: scenes, cards, action chains, choices, shortcuts and colors.
-- **Config safety**: schema versioning, validation before save, atomic writes, and automatic backups of the previous version.
-- **JSON mode** remains available for advanced editing.
+## 能做什么
 
-![Task editor](assets/screenshots/task-editor.png)
+- 左侧**情景**分类：学习、开发、娱乐，以及你自己添加的情景。
+- **任务卡**按顺序执行一条动作链。
+- 动作类型有意保持固定：
+  - `program`：启动绝对路径的 `.exe`（高级字段：`args`、`cwd`）
+  - `url`：打开 `http` / `https` 网址
+  - `folder`：在资源管理器中打开绝对路径文件夹
+  - `claude`：在项目目录启动 Claude Code，可选同时打开该文件夹
+  - `choice`：在应用内弹出选择，再执行所选程序 / 文件夹 / Claude Code / 跳过
+- **部分成功**：逐项汇总每个动作的结果，不在第一个失败处停下。
+- **应用内编辑**：情景、任务卡、动作链、选择项、快捷键和颜色都能可视化编辑。
+- **配置安全**：版本号与迁移、保存前校验、原子写入、自动备份上一版。
+- **JSON 模式**：保留高级用户直接编辑整份配置的入口。
 
-## Status
+![任务编辑器](assets/screenshots/task-editor.png)
 
-**0.2.0 is the first public release**, built on the working 0.1.4 personal build. The in-app editor, whole-config import/export, installer, portable ZIP, E2E tests and release automation are all in place. The next step is collecting feedback from real users.
+## 当前状态
 
-Windows 10/11 only. There is no macOS or Linux support and none is planned for v1.
+**0.2.0 是首个公开版本**，基于可用的 0.1.4 个人版。应用内编辑器、整份配置导入 / 导出、安装包、便携 ZIP、E2E 测试和发布自动化均已完成。下一步是收集真实用户反馈。
 
-## Development
+仅支持 Windows 10/11。v1 不计划支持 macOS / Linux。
 
-Requirements: Windows 10/11, Node.js 22.12+ (24 recommended), npm.
+## 开发
+
+要求：Windows 10/11、Node.js 22.12+（推荐 24）、npm。
 
 ```bash
 npm install
-npm run dev        # development window
-npm test           # schema and config-transfer unit tests
-npm run test:e2e   # builds the app, then runs Playwright Electron E2E tests
+npm run dev          # 开发窗口
+npm test             # 配置校验与整份导入单元测试
+npm run test:e2e     # 先构建，再用 Playwright 驱动 Electron 跑 E2E
 npm run typecheck
 npm run lint
 npm run build
-npm run screenshots  # rebuild README images from the built app
+npm run screenshots  # 用构建版重新生成 README 截图
 ```
 
-To develop without touching your real `%APPDATA%\Scene Desk` config:
+开发时想避开真实的 `%APPDATA%\Scene Desk` 配置：
 
 ```bash
-npm run dev:isolated   # uses .test-data/userdata instead
+npm run dev:isolated   # userData 改到 .test-data/userdata
 ```
 
-The isolated profile is created automatically and is gitignored. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the isolated profile and test commands.
+隔离配置目录会自动创建且不提交，测试命令与打包验收见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
-Build installers with:
+构建安装包：
 
 ```bash
 npm run build:win
 ```
 
-Artifacts in `dist/`: an NSIS installer and a portable ZIP.
+产物在 `dist/`：NSIS 安装包和便携 ZIP。
 
-## Using the editor
+## 使用编辑器
 
-![Editor overview](assets/screenshots/editor.png)
+![编辑器总览](assets/screenshots/editor.png)
 
-1. Click **编辑** in the top-right corner of the dashboard.
-2. Manage scenes with **管理情景…** — add, rename, reorder, recolor, delete. A scene that still has cards cannot be deleted.
-3. Add or edit cards. Each card has a title, scene, optional group, shortcut (`1`–`9`) and description.
-4. Build the action chain: add actions, reorder them, duplicate them, edit each type's form. Each card can contain at most one `choice` action.
-5. **保存** (or `Ctrl+S`) validates the whole config, writes it atomically and backs up the previous file. Invalid drafts never reach disk.
-6. Paths that do not exist are shown as warnings after saving; they are allowed so removable drives and folders created later still work.
+1. 看板右上角点击 **编辑**。
+2. **管理情景…**：新增、重命名、排序、改颜色、删除。仍有任务的情景不能删除。
+3. 新增或编辑任务卡：标题、所属情景、分组、快捷键（`1`–`9`）、描述。
+4. 编辑动作链：添加动作、上移 / 下移、复制、删除；每张卡最多一个 `choice` 动作。
+5. **保存**（或 `Ctrl+S`）会校验整份配置、原子写入并备份上一版；非法草稿不会写盘。
+6. 保存后，不存在的路径以警告列出，但不会阻止保存——移动硬盘、稍后创建的目录都可能是合法场景。
 
-Leaving the editor with unsaved changes asks first. Closing the window while the editor is dirty also warns before discarding.
+带着未保存修改离开编辑模式会先确认；编辑模式里有未保存修改时关闭窗口也会提示。
 
-If a scene has no cards, or you import an empty config, the dashboard shows a short onboarding panel instead of a blank page:
+如果某个情景没有任务卡，或导入了一份空配置，看板会显示一个简短的引导面板，而不是空白页：
 
-![Empty state](assets/screenshots/empty-state.png)
+![空状态引导](assets/screenshots/empty-state.png)
 
-## Import and export
+## 导入与导出
 
-**配置…** in the top-right corner of the dashboard handles the whole config:
+看板右上角 **配置…** 提供整份配置的生命周期操作：
 
-- **导出整份配置** — save the v2 config on disk as JSON for backup or moving to another machine;
-- **导入整份配置** — validate and preview first (scenes, cards, actions, every path, missing-path warnings), then replace the whole config; the previous file is backed up automatically;
-- **默认备份文件夹** — the first export asks for a local folder; later import/export dialogs open there. Change it any time in the config menu;
-- **恢复示例配置** — replace the config with the generic seed example, also after an automatic backup;
-- **打开配置文件夹** — open `tasks.json` and the `backups/` folder.
+- **导出整份配置**：把磁盘上的 v2 配置保存为 JSON，可用于备份或迁移到另一台电脑；
+- **导入整份配置**：先校验并预览（情景数、任务数、动作数、全部路径与缺失路径），确认后整体替换当前配置；写入前自动备份旧配置；
+- **默认备份文件夹**：首次导出时提示选择一个本地文件夹，之后导出 / 导入默认打开它；可随时在“配置管理”里修改；
+- **恢复示例配置**：用通用种子示例覆盖，操作前同样自动备份；
+- **打开配置文件夹**：查看 `tasks.json` 与 `backups/`。
 
-![Config management](assets/screenshots/config-menu.png)
+![配置管理](assets/screenshots/config-menu.png)
 
-The import preview shows scene/card/action counts, every path in the file and any paths that do not exist right now. Nothing is written until you confirm, and the previous config is backed up first.
+导入预览会显示情景 / 任务卡 / 动作数量、文件中的全部路径，以及当前不存在的路径。确认之前不会写入任何内容，写入前还会自动备份旧配置。
 
-![Import preview](assets/screenshots/config-import.png)
+![导入预览](assets/screenshots/config-import.png)
 
-Import only parses JSON and never runs an action. Single-card recipe sharing is not planned.
+导入只解析 JSON，不会执行任何动作。单张卡片分享不在计划内。
 
-## Configuration
+## 配置
 
-The config lives at:
+配置文件位置：
 
 ```text
 %APPDATA%\Scene Desk\tasks.json
 ```
 
-Old `version: 1` files are migrated to `version: 2` in memory on read; the first save writes v2. Previous versions are copied to `%APPDATA%\Scene Desk\backups\` before each save, and the newest five are kept.
+旧的 `version: 1` 配置在读取时自动迁移到 `version: 2`，首次保存后写回 v2。每次保存前会把上一版复制到 `%APPDATA%\Scene Desk\backups\`，最多保留最近 5 份。
 
 ```json
 {
@@ -155,56 +157,56 @@ Old `version: 1` files are migrated to `version: 2` in memory on read; the first
 }
 ```
 
-Rules enforced by both the editor and the main process:
+编辑器与主进程共同执行的规则：
 
-- ids use lowercase letters, digits and hyphens; ids and shortcuts are unique;
-- program paths must be absolute `.exe` paths; folder and project paths must be absolute;
-- URLs must be `http` / `https` with no embedded username or password;
-- a choice has 2–9 options; each card has at most one choice; choices cannot nest;
-- each card has at least one action; a config has at least one scene.
+- id 只使用小写字母、数字和连字符；id 与快捷键不能重复；
+- 程序必须是绝对路径的 `.exe`；文件夹和项目目录必须是绝对路径；
+- 网址只允许 `http` / `https`，不能带用户名或密码；
+- `choice` 需要 2–9 个选项；每张卡最多一个；不支持嵌套；
+- 每张卡至少一个动作；配置至少一个情景。
 
-Example configs live in [`examples/`](examples/).
+通用示例见 [`examples/`](examples/)。
 
-## Security model
+## 安全边界
 
-- All system operations happen in the Electron main process.
-- The renderer runs with `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`; navigation, new windows, webviews and permission requests are blocked.
-- The preload exposes only a small `window.launcher` business API.
-- The renderer submits structured config and task ids only. The main process re-reads and re-validates the config before every run.
-- Programs are spawned with an argument array and `shell: false` — never through a shell command string.
-- `choice` returns only a declared option id; the main process resolves it against the validated config.
-- No scripts, shell commands, plugins, remote actions, telemetry or network calls.
+- 所有系统操作都在 Electron 主进程完成。
+- 渲染进程固定为 `contextIsolation: true`、`sandbox: true`、`nodeIntegration: false`；禁止导航、新窗口、webview 和权限请求。
+- preload 只暴露受限的 `window.launcher` 业务 API。
+- 页面只提交结构化配置和任务 id；主进程每次运行前重新读取并校验配置。
+- 程序使用参数数组和 `shell: false` 启动，从不拼接 shell 命令字符串。
+- `choice` 只回传配置中声明的选项 id，由主进程解析。
+- 不做脚本、Shell 命令、插件、远程动作、遥测或网络请求。
 
-Scene Desk only launches what you configure. Config files can be copied between machines; always review every program and folder path in the import preview before applying someone else's config. Import only parses JSON and never runs an action.
+Scene Desk 只启动你配置的东西。配置文件可以在电脑之间复制；导入他人配置前，请在预览里审查全部程序与文件夹路径。导入只读取 JSON，不会自动运行任何动作。
 
-## FAQ
+## 常见问题
 
-**Windows SmartScreen / antivirus warnings.** Builds are not code-signed yet. SmartScreen may warn the first time you run the installer or the portable exe ("More info" → "Run anyway"). Antivirus products sometimes flag unsigned NSIS installers; the portable ZIP is a fallback. Code signing may come later.
+**SmartScreen / 杀毒软件提示。** 当前构建未签名，首次运行安装包或便携版可能触发 SmartScreen（选择“更多信息”→“仍要运行”）。部分杀毒软件会拦未签名的 NSIS 安装包，可以改用便携 ZIP。代码签名可能会在项目稳定后考虑。
 
-**A program needs administrator rights.** When Windows refuses to launch an `.exe` that requires elevation, Scene Desk falls back to the Windows shell so the UAC prompt appears — but only for actions without `args` / `cwd`, because the shell fallback cannot pass them.
+**程序需要管理员权限。** 当 Windows 拒绝启动要求提升权限的 `.exe` 时，Scene Desk 会回退到系统 Shell 以触发 UAC；但只对没有 `args` / `cwd` 的动作生效，因为 Shell 回退无法传参。
 
-**Claude Code cards.** The target machine needs Claude Code installed and `claude.cmd` / `claude.exe` on `PATH`. Scene Desk opens Windows Terminal (`wt.exe`) with a fixed `cmd.exe /k claude` command and falls back to a plain command prompt if Windows Terminal is unavailable.
+**Claude Code 卡片。** 目标机器需要安装 Claude Code，并保证 `PATH` 中能找到 `claude.cmd` / `claude.exe`。Scene Desk 用固定的 `wt.exe` + `cmd.exe /k claude` 启动 Windows Terminal，Terminal 不可用时回退到普通命令提示符。
 
-**Windows Terminal.** Only `claude` actions use it. If Windows Terminal is missing, Scene Desk falls back to `cmd.exe`; no extra configuration is needed.
+**Windows Terminal。** 只有 `claude` 动作会用到它；没有安装 Windows Terminal 时会自动回退到 `cmd.exe`，不需要额外配置。
 
-**Where is my config, and what does uninstalling remove?** The config is `%APPDATA%\Scene Desk\tasks.json`; automatic backups are in `%APPDATA%\Scene Desk\backups\`. Uninstalling the app does not delete this folder, so a later reinstall keeps your cards. Use **配置… → 导出…** for an extra copy before big changes.
+**配置和备份在哪里？卸载会删除吗？** 配置在 `%APPDATA%\Scene Desk\tasks.json`，自动备份在 `%APPDATA%\Scene Desk\backups\`。卸载应用不会删除这个文件夹，之后重新安装仍可继续使用原有卡片。大改配置前可以先用 **配置… → 导出…** 另存一份。
 
-**Is someone else's config safe to import?** Import itself only parses JSON and runs nothing. The preview lists every program and folder path, so review it before applying. Running a card afterwards will launch exactly those paths — treat configs from strangers like any other executable configuration.
+**导入别人的配置安全吗？** 导入本身只解析 JSON，不会运行任何内容；预览会列出全部程序和文件夹路径，应用前请逐项检查。导入后点击卡片才会启动这些路径，因此请像对待任何可执行配置一样审查陌生来源。
 
-**The UI is Chinese.** The interface is Chinese-first for v1. An English UI is a possible follow-up; this README is the English entry point.
+**界面是中文。** v1 中文优先；英文界面后续再评估，英文入口见 [README.en.md](README.en.md)。
 
-## Roadmap
+## 路线图
 
-- **M2 (done)** — whole-config import/export with validation, preview and automatic pre-import backup; restore example config.
-- **M3 (done)** — installer and portable ZIP, README screenshots and empty-state onboarding, Playwright E2E, CI and tag-driven release workflow, public 0.2.0 release.
-- **Next** — collect feedback from 5–10 Windows users (first run, long action chains, backup/restore, SmartScreen/antivirus) and decide the 0.3.0 scope.
+- **M2（已完成）**：整份配置导入 / 导出（校验、预览、导入前自动备份）、恢复示例配置。
+- **M3（已完成）**：安装包与便携 ZIP、README 截图与空状态引导、Playwright E2E、CI 与 tag 触发的发布 workflow、公开 0.2.0 版本。
+- **下一步**：找 5–10 个 Windows 用户试用（首次使用、长动作链、备份 / 恢复、SmartScreen / 杀毒提示），再决定 0.3.0 范围。
 
-Explicit non-goals: script/shell actions, plugins or an action SDK, single-card recipe sharing, macOS/Linux, cloud sync/accounts, an online card marketplace, telemetry, and a search-first launcher UI.
+明确不做：脚本 / Shell 动作、插件或动作 SDK、单张卡片配方分享、macOS / Linux、云同步 / 账号、在线卡片市场、遥测、搜索优先的启动器形态。
 
-## Contributing
+## 参与
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md). Config examples, improvement ideas and bug reports are welcome. Please do not attach executables or scripts.
+见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。欢迎提交配置示例、改进建议与问题报告；请勿附带 exe 或脚本。
 
-## License
+## 许可
 
-MIT — see [`LICENSE`](LICENSE).
+MIT，见 [`LICENSE`](LICENSE)。
